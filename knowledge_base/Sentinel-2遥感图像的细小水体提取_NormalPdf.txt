@@ -1,0 +1,1016 @@
+Sentinel-2遥感图像的细小水体提取
+Small water body extraction method based on Sentinel-2 satellite multi-spectral remote sensing image
+吴庆双;汪明秀;申茜;姚月;李俊生;张方方;周亚明
+引用本文:
+吴庆双，汪明秀，申茜，姚月，李俊生，张方方，周亚明.2022.Sentinel-2遥感图像的细小水体提取.遥
+感学报，26（4）： 781-794 DOI: 10.11834/jrs.20229340.
+Wu Q S，Wang M X，Shen Q，Yao Y，Li J S，Zhang F F and Zhou Y M. 2022. Small water body
+extraction method based on Sentinel-2 satellite multi-spectral remote sensing image.
+National Remote Sensing Bulletin， 26（4）：781-794 DOI: 10.11834/jrs.20229340.
+在线阅读 View online: http://www.ygxb.ac.cn/thesisDetails?columnId=25459799
+ ___________________________________________
+您可能感兴趣的其他文章
+Articles you may be interested in
+考虑植被红边信息的多时相Sentinel-2大范围冬小麦提取研究
+Winter wheat planting area extraction over wide area using vegetation red edge information of multi temporal Sentinel-2 images
+遥感学报.2022,26(10):1988-2000.
+海洋白帽的高空间分辨率光学遥感估算分析
+Estimation of oceanic whitecaps using high spatial-resolution optical remote sensing
+遥感学报.2023,27(1):92-103.
+物候窗口和多源中高分辨率影像的稻虾田提取
+Phenology windows and multi-source medium-/high-resolution image extraction for rice-crayfish paddy
+fields mapping
+遥感学报.2022,26(7):1423-1436.
+DeepLabv3+语义分割模型的济南市防尘绿网提取及时空变化分析
+Urban green plastic cover extraction and spatial pattern changes in Jinan city based on DeepLabv3+
+semantic segmentation model
+遥感学报.2022,26(12):2518-2530.
+漂浮大型藻运移高分辨率遥感观测：以黄海浒苔绿潮为例
+High-resolution remote sensing of the transportation of floating macroalgae： case studies with
+theUlva proliferagreen tide
+遥感学报.2023,27(1):187-196.
+National Remote Sensing Bulletin 遥感学报 1007-4619（2022）04-0781-14
+Sentinel-2遥感图像的细小水体提取
+吴庆双1
+，汪明秀1，2
+，申茜2
+，姚月2
+，李俊生2
+，张方方2
+，周亚明3
+1. 安徽师范大学 地理与旅游学院, 芜湖 241000;
+2. 中国科学院空天信息创新研究院, 北京 100094;
+3. 生态环境部卫星环境应用中心, 北京 100094
+摘 要：基于卫星遥感的水体提取算法对面积较大的水体效果较好，应用于细小水体时受混合像元、异物同谱
+等因素影响，容易出现误判。Sentinel-2卫星多光谱遥感数据空间分辨率为10 m、20 m、60 m，双星时间分辨率
+5 d，时间和空间分辨率较高，因此本文采用了Sentinel-2绿光波段 （560 nm）、红边波段 （705 nm）、近红外波段
+（842 nm、865 nm） 和短波红外波段 （2190 nm） 的遥感反射率，提出了一种植被红边水体指数算法 RWI
+（Vegetation Red Edge based Water Index）。对比分析了植被、阴影、建筑物、混合像元、裸土、水体6种地物的归
+一化遥感反射率，从机理上解释了为什么RWI比其他水体指数具有更好的提取细小水体的效果。本文对比了常
+用的几种水体提取算法，包括改进的归一化差异水体指数 MNDWI （Modified Normalized Difference Water Index）、
+多波段水体指数MBWI（Multi-Band Water Index）、自动水提取指数AWEI（Automated Water Extraction Index），以
+人工目视解译的水体结果为准，对比以上几种算法得到的水体提取结果，得出RWI、MNDWI、MBWI、AWEIsh、
+AWEInsh的面积提取差异分别为 3.6%，4.2%，12.2%，8.8%，19.8%。从结果可以看出 RWI算法精度最高。从影
+像提取结果来看，本文提出的RWI算法提取的水体边界效果更佳，而且能够一定程度上消除山体和建筑物阴影、
+云阴影以及混合像元的影响。同时，在2016-01—2018-12时间范围内筛选选取了共43景无云的Sentinel-2影像，
+利用本文提出的算法对雄安新区、神东矿区、永城矿区3个区域的细小水体分布开展了多时相分析。观察后发现
+每个时相的结果均十分良好，细小水体的边界区分度较高，基本没有错提、漏提，算法具有良好的适用性和稳
+定性。
+关键词：水体提取，水体指数，细小水体，Sentinel-2，RWI，MNDWI，MBWI，AWEI
+引用格式：吴庆双，汪明秀，申茜，姚月，李俊生，张方方，周亚明 .2022.Sentinel-2 遥感图像的细小水体提取 .遥感学报，26（4）：
+781-794
+Wu Q S，Wang M X，Shen Q，Yao Y，Li J S，Zhang F F and Zhou Y M. 2022. Small water body extraction method
+based on Sentinel-2 satellite multi-spectral remote sensing image. National Remote Sensing Bulletin，26（4）：781-
+794［DOI：10.11834/jrs.20229340］
+1 引 言
+目前使用遥感影像提取水体的算法很多，一
+般而言，这些方法大致可以分为单波段法 （杨莹
+等，2010；Lu等，2011）、谱间关系法 （殷青军和
+杨英莲，2005；杨明华，2008）、影像分类法 （陈
+杰，2010） 和水体指数法等几个类别，其中水体
+指数法被研究人员广泛采用。国内外较有影响力
+的水体指数算法主要包括以下几种：归一化差异
+水体指数NDWI（Normalized Difference Water Index），
+削弱了植被土壤等非水体因素的影响，其在一般
+的大型湖库水体提取上卓有成效，但在城区的水
+体 提 取 中 仍 包 含 大 量 的 干 扰 信 息 （McFeeters，
+1996）。 改 进 的 归 一 化 差 异 水 体 指 数 MNDWI
+（Modified Normalized Difference Water Index） 是在
+NDWI 方法的基础上，利用 Landsat TM 短波红外
+（TM5） 代替近红外波段 （TM4） 提出的，MNDWI
+能够削弱土壤和建筑物的影响，对于城区的建筑
+收稿日期：2019⁃10⁃24；预印本：2020-03-17
+基金项目：国家自然科学基金（编号：41571361）；国家重点研发计划（编号：2017YFB0503902）；中科院战略性先导科技专项（编号：
+XDA23040102）
+第一作者简介：吴庆双，研究方向为GIS应用于遥感分析。E-mail：wuqing@ahnu.edu.cn
+通信作者简介：申茜，研究方向为内陆水环境遥感，黑臭水体遥感。E-mail：shenqian@nadi.ac.cn
+National Remote Sensing Bulletin 遥感学报 2022, 26（4）
+物阴影的去处也有较好的效果 （徐涵秋，2005）。
+水体指数 WI2006 （Water Index） 利用 Landsat 7 ETM+
+影像的每个波段的自然对数来反映反射系数和相
+互作用条件，并用来对覆盖横跨澳大利亚东部的
+湿地进行提取 （Danaher和Collett，2006）。增强型
+水体指数 EWI （Enhanced Water Index） 是利用 TM
+影像的绿光波段 （TM2） 近红外波段 （TM4） 和中
+红外波段 （TM5） 构建的，并使用此方法提取了半
+干旱地区的水系信息，该指数的创建忽略了大气
+因素的影响 （闫霈 等，2007）。分析增强型水体指
+数 EWI 的创建过程，验证了无论遥感影像是否经
+过大气校正，都能很好地对水体进行提取 （徐涵
+秋，2008）。修正的归一化差异水体指数 RNDWI
+（Revised Normalized Difference Water Index） 是 在
+分析水体、植被和土壤3种地物类型光谱特性的基
+础上构建的，能够剔除山体阴影的影响，而且利
+用该指数能够准确地提取密云水库水陆边界 （曹
+荣龙 等，2008）。新型水体指数 NWI （New Water
+Index） 是结合水体在近红外和中红外波段同时具
+有强吸收的特点提出的，NWI 可以部分消除由太
+阳高度角、地形、阴影和大气条件等带来的影响，
+其精度很高 （丁凤，2009）。新型水体指数 NEW
+是利用 TM/ETM+影像的蓝绿波段 （TM1） 和中红
+外波段 （TM7） 构造的波段比值算法，该指数不但
+能够很好提取自然水体，还可以消除地形差异的
+影响，从而解决了水体信息中含有阴影的问题
+（肖艳芳 等，2010）。自动水体提取指数 AWEI 是
+基于 TM 影像数据提出的，AWEI 的主要目标是通
+过波段间相减、相加以及给波段赋予不同的系数
+来达到将水体和非水体像元进行最大程度分离的
+目的，经过验证 AWEI 在提取水体信息方面比
+MNDWI具有更高的精度 （Feyisa等，2014）。水体
+指数 WI2015 （Water Index） 是在 WI2006的基础上提出
+的 一 个 新 的 基 于 线 性 判 别 分 析 的 水 体 提 取 算
+法，该指数用线性判别分析分类 LDAC （Liner
+Discriminant Analysis Classification） 确定最佳分割
+训练区类别的系数，提高了分类精度 （Fisher 等，
+2016）。多波段水体指数 MBWI （Multi-Band Water
+Index），能够削弱山区阴影和建筑物暗像元的影
+响，同时能够减轻由于太阳条件变化而产生的季
+节性影响 （Wang等，2018；王小标 等，2018）。
+目前也有部分学者，基于 Sentinel-2 数据对
+水体提取算法进行了研究。Du 等 （2016） 基于
+Sentinel-2 数据和全色锐化方法，使用 NDWI 和
+MNDWI分别对威尼斯海岸进行了水体提取，结果表
+明与10 m NDWI和20 m MNDWI相比，10 m MNDWI
+可用于提取更准确的水体图。Wang 等 （2018） 基
+于 Sentinel-2数据，提出一种新的多光谱水体指数
+（Multi-Spectral Water Index），该方法能够生成10 m
+分 辨 率 的 水 体 图 像 ， 具 有 较 高 精 度 。 Yang 等
+（2018） 基于 Sentinel-2 数据，针对城市水体计算
+MNDWI和 AWEI后，使用 CEM （Constrained Energy
+Minimization） 目标检测算法去除噪声，提高了水
+体提取的精度。王大钊等 （2019） 以鄱阳湖为研
+究区，基于 Sentinel-2 和 Landsat 8 OLI 数据分别使
+用 NDWI、MNDWI、AWEI、WI2015 等 4 种水体指
+数提取水体，并使用目视解译结果对水体提取结
+果进行精度验证，表明AWEI和WI精度最高。
+洪亮等 （2019） 针对传统 FCM 聚类算法的不
+足，基于高分二号影像提出一种可变邻域的区域
+FCM 聚类算法。同时证明了该算法具有较高的水
+体提取精度，城市地表水体边界既具有较好的区
+域完整性又保持了局部细节，同时对城市地表水
+体复杂背景噪声具有较好的抑制作用，有效减少
+传统FCM聚类算法的“胡椒盐”现象。
+同时，目前已有的针对大中型水体提取的算
+法较多，提取对象多为面积较大的水体，包括大
+中型湖库和大型河流等，缺乏提取细小水体的算
+法。细小水体之所以提取难度较大，主要是由于
+其十分容易受到混合像元的影响。
+目前对于遥感影像上的细小水体并没有约定
+俗成的定义，Jiang 等 （2014） 将细小水体定义为
+影像中像元表观宽度小于或者等于3个像元的狭小
+水体。从水体遥感分类的角度，用像元数度量自
+然水体的细小比较合适，便于建立的水体指数和
+遥感提取方法的普适性。本文中将细小水体定义
+为影像中像元表观宽度大于等于5个像元且小于等
+于 15 个像元的细小河流或水塘。本文选取了以细
+小水体为主的区域作为研究区，寻求一种基于
+Sentinel-2影像的专门针对细小水体的水体提取算
+法。但是为了让该算法不仅适用于细小水体，而
+且也适用于大型水体，本文在算法检验和评价时
+没有特意区分细小水体和其他水体，而是整体评
+价了水体提取结果。
+782
+吴庆双 等：Sentinel-2遥感图像的细小水体提取
+2 数据源与研究区
+2.1 研究区
+本文选取的研究区分别是雄安新区、神东矿
+区、永城矿区以及于桥水库。雄安新区位于河
+北省保定市境内，经纬度在 38°43′N—39°12′N，
+115°42′E—116°24′E；神东矿区是神府东胜矿区的
+简称，现为中国最大的井工煤矿开采地，位于陕西
+省榆林市神木市，经纬度在 38° 46′N—39° 44′N，
+109°49′E—111°06′E；永城矿区是中国6大无烟煤基
+地之一，位于河南省永城市，经纬度在116°19′N—
+116°26′N，33°57′E—34°02′E；于桥水库是国家重
+点大型水库之一，属于大型水体，水体提取相
+对容易，位于天津市蓟州区，经纬度在 40°00′N—
+40°06′N，117°25′E—117°44′E。具体位置如图1所
+示。本文中将细小水体定义为影像中像元表观宽
+度大于等于 5 个像元且小于等于 15 个像元的细小
+河流或水塘。本文选取的雄安新区以及两个煤炭
+矿区内的地表水体多为很小的坑塘和细长的河流，
+在Sentinel-2影像上像元表观宽度小于15个像元的
+地表水体占主体。雄安新区内的地表水体以白洋
+淀为主体，白洋淀区被划分为众多大大小小的水
+塘，同时分布着交错的细小航道，导致水体细小
+破碎，水体边界不易区分。随着神东矿区以及永
+城矿区煤炭开采规模逐步扩大，因采煤引起的地
+面塌陷、地表裂缝增加，形成大大小小的水坑，
+同时矿区内因为洗煤、炼煤等建造了许多储水池，
+因此矿区内的水体细小破碎，水体提取困难。
+2.2 遥感数据
+Sentinel-2 卫星多光谱遥感数据空间分辨率为
+10 m、20 m、60 m，双星时间分辨率 5 d，时间和
+空间分辨率较高，Sentinel-2共有13个波段，其中
+波段绿光波段中心波长 560 nm、红边波段中心波
+长 705 nm、近红外波段中心波长有两个分别为
+842 nm和865 nm、短波红外波段中心波长2190 nm
+（ESA，2015）。
+选择雄安新区、神东矿区、永城矿区2016年、
+2017年、2018年春夏秋 3季 Sentinel-2影像进行水
+体提取研究，其中，春季为 4—5 月，夏季为 6—
+8 月 ， 秋 季 为 9—10 月 。 由 于 雄 安 新 区 在 3 景
+（a）研究区位置
+（a）Location of the study area
+（b）雄安新区
+（b）Xiong’an new district
+（d）永城矿区
+（d）Yongcheng mining area
+（c）神东矿区
+（c）Shendong mining area
+（e）于桥水库
+（e）Yuqiao reservoir
+图1 研究区示意图（RGB：8、4、3）
+Fig. 1 Study area schematic（RGB：8，4，3）
+783
+National Remote Sensing Bulletin 遥感学报 2022, 26（4）
+Sentinel-2影像交界处，使用欧空局推荐的哨兵数
+据应用平台 （Sentinel Application Platform，简称
+SNAP，版本 6.0.0） 对同一天的影像进行镶嵌；神
+东矿区、永城矿区和于桥水库能够被 1 景影像覆
+盖，不需要镶嵌。于桥水库仅仅选择 2018-11-01
+1 景影像。共选择了 43 景影像。所有影像均在
+SNAP 环境下基于 Sen2cor 插件 （版本 2.5.5） 进行
+大气校正，得到地表反射率，除以π，近似计算得
+到遥感反射率Rrs图像。使用SNAP平台提供的重采
+样算法，将空间分辨率是 20 m （705 nm、865 nm）
+和60 m （2190 nm） 的波段，都重采样到10 m分辨
+率。具体的影像选取如表1所示。
+3 方 法
+3.1 方法提出
+本文提出了一种新的水体指数 RWI，专门用
+于 Sentinel-2提取细小水体，使用大气校正后的遥
+感反射率作为输入，公式为
+RWI=
+( ) Rrs (560)+Rrs (705) -( ) Rrs (842)+Rrs (865)+Rrs (2190)
+Rrs (560)+Rrs (705)+Rrs (842)+Rrs (865)+Rrs (2190) =
+R*
+rs (560)+R*
+rs (705)-(R*
+rs (842)+R*
+rs (865)+R*
+rs (2190) )
+(1)
+式 中 ， RWI 为 新 建 的 水 体 指 数 。 Rrs（560）、 Rrs
+（705）、 Rrs（842）、 Rrs（865）、 Rrs（2190） 分 别 为
+Sentinel-2 第 3、5、8、8A 和 12 波段的遥感反射
+率，R*
+rs归一化处理后的遥感反射率。本文提出的
+水体指数采用波段比值的形式，即采用了归一化
+处理，可以一定程度消除背景值的影响。
+为了分析 RWI 指数为什么可以将水体从各种
+典型地物中区分出来，这里需要先对不同典型地
+物遥感反射率做归一化处理。首先在 Sentinel-2影
+像上分别选取水体、建筑物、植被、混合像元、
+阴影、裸土各均匀区域的 50 个像元，对遥感反射
+率分别取均值作为该地物的遥感反射率，然后除
+以各波段的总和，输出归一化的遥感反射率 R*
+rs。
+对比6种地物在对应第3、5、8、8A、12波段上的
+R*
+rs如图2所示。
+B5（705 nm） 和B8A（865 nm） 波段是Sentinel-2
+数据具有的特殊波段。可以看出，作为被减数的
+B5波段，水体的 R*
+rs明显高于其他 5种地物，数值
+约高 30%。作为减数的 B8A 波段，水体的 R*
+rs明显
+低于其他5种地物，数值约低20%。此外，水体的
+R*
+rs也明显高于其他 5种地物的 B3波段也作为了被
+减数，水体的 R*
+rs也明显低于其他 5 种地物的 B12
+波段也作为了减数，而 B12 波段建筑物和裸土的
+R*
+rs很高，更是放大了这种差异。虽然，B8波段R*
+rs
+差异不如其他 4 个波段那么大，但是水体的 R*
+rs仍
+低于其他5种地物，因此也作为了减数。综上，水
+体对应的RWI明显大于其他地物对应的RWI。
+虽然从图 2 中显示，水体的 RWI 为正数，但
+是水体具有复杂多样性，实际上水体的 RWI 结果
+有正数也有负数，但是水体的 RWI 值仍会比其他
+各种地物大。
+RWI 相比其他两种常见的水体指数 NDWI 和
+MNDWI的优势，也可以从图2得出。
+NDWI 是 McFeeters （1996） 提出的水体指数，
+表1 影像选取时间表
+Table 1 Xiong’an new district image selection schedule
+区域
+雄安新区
+神东矿区
+永城矿区
+季节
+春
+夏
+秋
+春
+夏
+秋
+春
+夏
+秋
+（
+2016
+月-日
+年
+）
+5-13
+6-22
+10-10
+4-29
+8-07
+—
+—
+8-28
+9-17
+（
+2017
+月-日
+年
+）
+4-18
+6-27
+10-05
+5-24
+6-13
+—
+5-25
+7-24
+9-22
+（
+2018
+月-日
+年
+）
+5-23
+6-12
+10-05
+5-24
+6-13，8-22
+10-06
+4-25
+6-14
+10-02
+图2 6种地物的归一化遥感反射率（以雄安新区Sentinel-2
+影像为例）
+Fig. 2 Normalized remote sensing reflectance of six kinds of
+features（Taking the Sentinel 2 image of Xiong’an New District
+as an example）
+784
+吴庆双 等：Sentinel-2遥感图像的细小水体提取
+公式为
+NDWI = b
+b
+a
+a
+n
+n
+d
+d
+3
+3
+-
++
+b
+b
+a
+a
+n
+n
+d
+d
+8
+8 (2)
+式 中 ， NDWI 为 归 一 化 差 异 水 体 指 数 ， band3、
+band8原使用TM的第2和第4波段的地表反射率作
+为输入，在本文中 band3、band8分别为 Sentinel-2
+第3波段和第8波段的遥感反射率。
+从以上分析可以看出，RWI采用了5个特征波
+段，而 NDWI 仅仅采用了这 5 个特征波段中的两
+个，即 R*
+rs差异较大的 B3 波段和 R*
+rs差异相对较小
+的 B8波段，因此 B3波段的 R*
+rs与 B8的差值，必然
+比不上 （B3+B5）-（B8+B8A+B12） 的差值所形成
+的水体与其他地物如此大的差异。
+MNDWI 是徐涵秋在 NDWI 方法的基础上改进
+的水体指数，能够削弱土壤和建筑物的影响，对
+于城区的建筑物阴影的去除也有较好的效果。公
+式为
+MNDWI = b
+b
+a
+a
+n
+n
+d
+d
+3
+3
+-
++
+b
+b
+a
+a
+n
+n
+d
+d
+1
+1
+1
+1 (3)
+式中，MNDWI 为改进的归一化差异水体指数，
+band3、band11 原使用 TM/ETM+的第 2 和第 5 波段
+的地表反射率作为输入，在本文中 band3、band11
+分别为 Sentinel-2第 3波段和第 11波段的遥感反射
+率。从以上分析可以看出，MNDWI采用了R*
+rs差异
+较大的 B3 波段，和一个短波红外波段，共 2 个特
+征波段。MNDWI 的水体提取效果应该会比 NDWI
+更好，但是仍然会比RWI方法差。
+需要注意的是，对于浑浊水体，705 nm 的反
+射率比较高，尤其是富营养化水体，705 nm 附近
+会有一个反射峰，如图2所示。对于清洁水体，B5
+（705 nm） 处的遥感反射率相对浑浊水体会降低，
+会使得图 2 中 B5 （705 nm） 波段水体的 R*
+rs容易与
+其他地物发生混淆，从而略微降低水体提取精度。
+因此，理论上来说本文提出的 RWI 方法对于浑浊
+水体的效果更好，对于清洁水体的效果会略差。
+由于本文选取的研究区为雄安新区和两个矿区，
+3个区域内的地表水体均不属于清洁水体，因此本
+文未对浑浊水体和清洁水体提取效果进行比较。
+3.2 阈值选择
+统计了多期 （20 多期） 的影像提取结果，总
+结给出了区分水体和其他地物的阈值范围大致
+在-0.2—0。
+一般来说，为了确定最优阈值，需要人工反
+复调整，尽量做到在提取出大部分水体的同时减
+少其他区域的误识别，保证最佳的分割效果。举
+例来说，以 2018 年雄安新区春夏秋季影像的阈值
+选择为例，春季影像使用 RWI 方法进行水体提取
+时直方图会出现双峰，水体阈值在第二峰后，
+在-0.2 左右。夏季和秋季直方图均为单峰，水体
+阈值同样在峰后，夏季阈值在-0.16左右，秋季阈
+值在-0.09左右。其他研究区的阈值选择方法都与
+雄安新区相似。
+但是考虑到 RWI 水体提取算法的后续应用，
+本文实现了阈值的自动选取，提高了运算效率。
+首先对RWI影像进行非监督分类 （ISODATA），分
+类后对各个类别的均值进行判别，如果某个类别
+大于其他所有类别，则该类别被判为水体提取结
+果，避免了人为确定阈值的偶然性和随机性 （吉
+红霞 等，2015）。如图3所示。
+3.3 4种水体提取方法
+本文拟对比 RWI和 4种常用的水体提取方法，
+分别是 MNDWI、MBWI、AWEInsh、AWEIsh。虽
+然NDWI也是最常见的水体提取方法，但是它的水
+体提取效果明显较MNDWI差，因此本文仅列出了
+MNDWI 方法的结果。在采用 4 种方法时都以大气
+校正后的遥感反射率作为输入。
+MNDWI 在 3.1 节已有详细的介绍。MBWI 是
+Wang等提出的多波段水体指数，能够削弱山区阴
+影和建筑物暗像元的影响，同时能够减轻由于太
+阳条件变化而产生的季节性影响。公式为
+（a）2018-06-12雄安新区
+某区域RWI图像
+（a）RWI image of an area in
+Xiong’an New District on June
+12，2018
+（b）非监督分类结果
+（b）Unsupervised
+classification results
+图3 非监督分类水体自动提取结果
+Fig. 3 Results of automatic extraction of water bodies by
+unsupervised classification
+785
+National Remote Sensing Bulletin 遥感学报 2022, 26（4）
+MBWI = 2 ⋅ band3 - band4 - band8A -
+band11 - band12 (4)
+式中，MBWI 为多波段水体指数，band3、band4、
+band8A、band11、band12 原使用 Landsat 8 OLI 数
+据的第 3、4、5、6、7 波段的地表反射率作为输
+入 ， 在 本 文 中 band3、 band4、 band8A、 band11、
+band12 分别为 Sentinel-2 第 3、4、8A、11、12 波
+段的遥感反射率。
+AWEI 是 Feyisa 等提出的自动水提取指数，该
+指数能够在存在各种环境噪声的情况下始终如一
+地提高水的提取精度，同时提供稳定的阈值，提
+高了包括阴影和黑暗表面的区域的分类准确性。
+公式为
+AWEInsh = 4 ⋅ (band3 - band11) -
+(0.25 ⋅ band8 + 2.75 × band12) (5)
+AWEIsh = band2 + 2.5 × band3 - 1.5 ⋅
+(band8 + band11) - 0.25 × band12 (6)
+式中，AWEInsh和 AWEIsh为自动水体提取指数的两
+种形式，band1、band2、band3、band8、band11、
+band12，原使用 Landsat 5 TM 数据的第 1、2、4、
+5、7波段的地表反射率作为输入，band1、band2、
+band3、band8、band11、band12 分别为 Sentinel-2
+的第 1、2、3、8、11、12 波段的遥感反射率。
+AWEInsh适用于没有阴影的场景，而 AWEIsh则是为
+了进一步剔除 AWEInsh提取结果中易与水体信息混
+淆的阴影，适用于阴影较多的场景，但是 AWEIsh
+会将高反射率的表面，如冰、雪、反光屋顶等识
+别为水。
+3.4 精度评价指标
+为了定量分析几种水体提取方法的精度，使
+用如下的误差分析公式为
+λ = | | t0 - ti
+t0
+× 100 (7)
+式中，λ 为误差结果，t0为人工目视解译得到的面
+积，ti为水体提取算法得到的面积。
+针对 RWI 水体指数结合非监督分类得到的水
+体提取结果，在非监督分类后，结合人工目视解
+译的精确水体进行精度评价，精度评价指标包括
+制图精度、用户精度、总体精度、Kappa系数 4个
+指标，公式表达式如下：
+制图精度： pAj = pjj
+p+j
+(8)
+用户精度： pui = pii
+pi +
+(9)
+总体精度： pc = ∑k = 1
+n pkk
+p
+(10)
+Kappa系数为
+Kappa =
+p∑i = 1
+n
+pii -∑i = 1
+n
+( ) pi + p+i
+p2 -∑i = 1
+n
+( ) pi + p+i
+(11)
+式中，pAj
+表示制图精度，pjj表示分类数据类型中第
+j类和实测数据类型第j类所占的组成成分，p+j表示
+实际观测的第 j 类的总和；pui表示用户精度，pii表
+示分类数据类型中第 i 类和实测数据类型第 i 类所
+占的组成成分，pi+表示分类所得到的第 i 类的总
+和；pc表示总体精度，pkk表示分类数据类型中第 k
+类和实测数据类型第 k 类所占的组成成分，其中 k
+为 1-n，n为总的类别数，p为样本总数；Kappa为
+Kappa系数，p+i表示实际观测的第i类的总和。
+4 结 果
+4.1 精度验证
+为了定量评价细小水体提取的精度，选取雄
+安新区部分区域作为精度验证区，如图4所示。
+首先，人工目视解译出水体分布斑块，作为
+检验的真值。目视解译得到的精确水体面积为
+759721.1 m2
+。在精度验证的区域内，RWI、MNDWI、
+MBWI、AWEIsh、AWEInsh的面积提取差异分别为
+3.6%，4.2%、12.2%、8.8%、19.8%，RWI 方法得
+到的面积最接近真值，误差最小。
+使用 RWI 水体指数结合非监督分类分类得到
+图4 选定的验证范围和目视解译结果（RGB：8、4、3）
+Fig. 4 Selected verification range and visual interpretation
+results
+786
+吴庆双 等：Sentinel-2遥感图像的细小水体提取
+水体和非水体两类，具体的制图精度、用户精度、
+总体精度、Kappa 系数 4 个指标统计如表 2 所示。
+从表中可以看出，RWI 方法的各项指标均比其他
+方法更高，分类精度更高。
+4.2 5种方法提取水体结果对比
+以雄安新区精度验证区为例，Sentinel-2 标准
+假彩色影像 （图 5 （a）） 和 4种水体提取方法的提
+取结果如图 5 所示。MNDWI 水体指数虽然对建筑
+物的阴影的去处有较好的效果，但对水体边界的
+识别不够精确，并且会将水体和水草混合像元错
+误识别为水体，效果如图 5 （c） 所示。MBWI 水
+体指数提取的水体结果较真实结果偏小，效果如
+图 5 （d） 所示。AWEInsh无法有效地去除城市建筑
+物阴影，AWEIsh会将水体和水草的混合像元识别
+为水体，效果如图5 （e） 和5 （f） 所示。图5中红
+色椭圆形区域内水体提取结果可以看出 RWI 方法
+在去除建筑物阴影上的优势，图5中红色矩形区域
+内水体提取结果可以看出 RWI 方法对细小水体的
+水体边界有较好的区分度，图5中红色菱形区域内
+的水体提取结果可以看出 RWI 方法能够去除水体
+周边的混合像元。
+表2 分类精度表
+Table 2 Classification accuracy table
+指数
+RWI
+MNDWI
+MBWI
+AWEIsh
+AWEInsh
+制图精度
+（水体）/%
+94.19
+91.89
+92.31
+93.91
+91.66
+用户精度
+（水体）/%
+86.58
+80.93
+71.96
+69.20
+63.86
+总体
+精度/%
+99.19
+98.93
+96.77
+96.37
+95.54
+Kappa系数
+0.94
+0.90
+0.88
+0.85
+0.76
+（a）局部的Sentinel-2原始影像（RGB：8、4、3）
+（a）Partial sentinel-2 original image
+（c）MNDWI水体指数（RGB：8、4、3）
+（c）MNDWI water body index
+（b）RWI水体指数（RGB：8、4、3）
+（b）RWI water body index
+（d）MBWI水体指数（RGB：8、4、3）
+（d）MBWI water body index
+787
+National Remote Sensing Bulletin 遥感学报 2022, 26（4）
+4.3 大型水体提取结果
+将现有的其他水体指数用于提取大型水体时，
+效果都较好。这里为了表明 RWI 算法与其他算法
+一样，在大型水体提取时同样具有良好的适用性，
+将天津于桥水库作为大型水体提取示例。于桥水
+库水体稳定、均一、面积较大，水体提取相对容
+易。因此仅对2018-11-01 1景影像进行水体提取。
+水体提取结果如图6所示。从图6可以看出，本文
+提出的 RWI 水体提取算法在大型水体也同样具
+有较好的适用性，从右上角放大图上可以看出，
+水体提取的边界轮廓非常良好，表明 RWI 算法对
+细小水体和大型水体的边界均具有良好的提取
+效果。
+4.4 多研究区多时相的水体提取结果
+雄安新区因为水体细小破碎，且水体和水草
+的混合像元较多；神东矿区影像面积较大，水体
+同样细小破碎，属于矿区水体；永城矿区面积较
+小，水体多为人工修建的蓄水池，蓄水池均为较
+小的水体，对影像的分辨率要求极高。为了验证
+RWI 算法的适用性和稳定性，本文对雄安新区、
+神东矿区和永城矿区多个时相的影像进行水体提
+取，得到的结果如图7、8、9所示，列出了每个时
+相影像对应的水体总面积。
+通过仔细观察多研究区多时相的水体提取结
+果的细节，发现每个时相的结果均十分良好，细
+小水体的边界区分度较高，基本没有错提、漏提，
+水体提取效果均较好。RWI 水体指数的适用性和
+稳定性良好。
+由图7可以看出，雄安新区水体为春季水体面
+积最大，夏季次之，秋季最小，因为雄安新区春
+季水草未大面积生长，白洋淀大部分区域为纯水
+体像元；夏季白洋淀水草疯长，水体与水草混合
+像元众多，混合像元不会被识别为水体，水体面
+积大幅减少；秋季水草最茂盛，水体面积略有减
+少。神东矿区和永城矿区水体面积无较大变化，
+因为神东矿区和永城矿区水体多为小型坑塘，水
+量变化十分稳定。但是对比 2018-06-14 和 2018-
+10-02永城矿区的水体提取结果可以看出，有一个
+较大的水塘出现，水体面积增加，如图 9 （g） 和
+9（h） 所示。
+（e）AWEIsh水体指数（RGB：8、4、3）
+（e）AWEIsh water body index
+（f）AWEInsh水体指数（RGB：8、4、3）
+（f）AWEInsh water body index
+图5 雄安新区局部水体提取结果图（2018-10-15）
+Fig. 5 Map of local water body extraction results in Xiong’an New District（2018-10-15）
+图6 于桥水库水体提取结果（RGB：4、3、2）
+Fig. 6 Yuqiao Reservoir water body extraction results
+788
+吴庆双 等：Sentinel-2遥感图像的细小水体提取
+（a）2016-04-29，面积：48.1 km2
+（a）April 29，2016，area：48.1 km2
+（d）2017-06-13，面积：49.8 km2
+（d）June 13，2017，area：49.8 km2
+（b）2016-08-07，面积：59.4 km2
+（b）August 7，2016，area：59.4 km2
+（e）2018-05-24，面积：58.8 km2
+（e）May 24，2018，area：58.8 km2
+（c）2017-05-24，面积：47.7 km2
+（c）May 24，2017，area：47.7 km2
+（f）2018-06-13，面积：53.9 km2
+（f）June 13，2018，area：53.9 km2
+（a）2016-05-13，面积：72.9 km2
+（a）May 13，2016，area：72.9 km2
+（d）2017-04-18，面积：75.9 km2
+（d）April 18，2017，area：75.9 km2
+（g）2018-05-23，面积：72.6 km2
+（g）May 23，2018，area：72.6 km2
+（b）2016-06-22，面积：46.4 km2
+（b）June 22，2016，area：46.4 km2
+（e）2017-06-27，面积：47.2 km2
+（e）June 27，2017，area：47.2 km2
+（h）2018-06-12，面积：51.7 km2
+（h）June 12，2018，area：51.7 km2
+（c）2016-10-10，面积：43.6 km2
+（c）October 10，2016，area：43.6 km2
+（f）2017-10-05，面积：39.9 km2
+（f）October 5，2017，area：39.9 km2
+（i）2018-10-05，面积：36.5 km2
+（i）October 5，2018，area：36.5 km2
+图7 雄安新区多时相水体提取结果（图上右上角矩形框是局部放大后的水体提取结果）
+Fig. 7 Multi-phase water extraction results in Xiong’an New District（The rectangular frame in the upper right corner of the figure is
+the result of partial enlargement of water extraction）
+789
+National Remote Sensing Bulletin 遥感学报 2022, 26（4）
+（a）2016-08-28，面积：2.87 km2
+（a）August 28，2016，area：2.87 km2
+（d）2017-07-24，面积：2.93 km2
+（d）July 24，2017，area：2.93 km2
+（g）2018-06-14，面积：2.82 km2
+（g）June 14，2018，area：2.82 km2
+（b）2016-09-17，面积：3.01 km2
+（b）September 17，2016，area：3.01 km2
+（e）2017-09-22，面积：2.83 km2
+（e）September 22，2017，area：2.83 km2
+（h）2018-10-02，面积：3.26 km2
+（h）October 2，2018，area：3.26 km2
+（c）2017-05-25，面积：2.95 km2
+（c）May 25，2017，area：2.95 km2
+（f）2018-04-25，面积：2.48 km2
+（f）April 25，2018，area：2.48 km2
+图9 永城矿区多时相水体提取结果（图上左上角矩形框是局部放大后的水体提取结果）
+Fig. 9 Multi-phase water extraction results in Yongcheng mining area（The rectangular frame in the upper left corner of the figure is
+the result of partial enlargement of water extraction）
+（g）2018-08-22，面积：46.1 km2
+（g）August 22，2018，area：46.1 km2
+（h）2018-10-06，面积：51.6 km2
+（h）October 6，2018，area：51.6 km2
+图8 神东矿区多时相水体提取结果（图上右上角矩形框是局部放大后的水体提取结果）
+Fig. 8 Multi-phase water extraction results in Shendong mining area（The rectangular frame in the upper right corner of the figure is
+the result of partial enlargement of water extraction）
+790
+吴庆双 等：Sentinel-2遥感图像的细小水体提取
+5 讨 论
+5.1 云阴影影响
+RWI水体指数能够在精确提取水体的前提下，
+一定程度上消除云和云阴影的影响。神东矿区
+2017-05-24 和 2018-08-22 影 像 为 有 云 影 像 ，
+2017-05-24 水 体 提 取 结 果 如 图 10 （a） 所 示 ，
+2018-08-22水体提取结果如图10 （b） 所示。两幅
+图中下方区域为局部放大的水体提取结果，整景
+影像的波段组合为真彩色 （4、3、2），放大区域
+的影像波段组合为标准假彩色 （8、4、3）。由图
+可以看出，RWI 水体指数在有较厚云层和云阴影
+的影像上的水体提取总体具有较好的效果。观察
+图 10 （c） 和 10 （d） 中对应的红色矩形区域，发
+现 RWI 水体提取方法不会将云和云阴影误判为水
+体，同时能够将云旁边的细小水体识别出来。
+5.2 邻近效应影响
+RWI 水体提取算法对水体边界有较好的提取
+效果，如图 11 所示。图 11 （a） 为 2018-10-05 雄
+安新区部分区域 Sentinel-2 的标准假彩色影像，
+图11（b）、图11（a）中红色矩形区域内的Google影
+像，图11的 （c）、（d）、（e）、（f）、（g） 为图11（a）
+中 红 色 矩 形 区 域 内 RWI、 MNDWI、 MBWI、
+AWEIsh、AWEInsh等方法的水体提取结果。从图中
+可以看出，红色矩形内是 11 个较小的水塘，RWI
+能够将区域中的小水塘很好地提取出来，与其他
+几种方法相比，RWI方法提取的小水体边界明显，
+能够将小水体周围的混合像元有效剔除，得到的
+水体更加精确。
+（a）影像水体提取结果（2017-05-24）
+（a）Image water extraction results on May 24，2017
+（c）图10（b）的局部放大影像（RGB：4、3、2）
+（c）Partially enlarged image of fig.10（b）
+（b）影像水体提取结果（2018-08-22）
+（b）Image water extraction results on August 22，2018
+（d）图10（c）的影像水体提取结果
+（d）Image water extraction results of fig.10（c）
+图10 神东矿区厚云区域水体提取结果
+Fig. 10 Water extraction results in thick cloud region of Shendong mining area
+791
+National Remote Sensing Bulletin 遥感学报 2022, 26（4）
+6 结 论
+本文从十分难以提取的细小水体入手，以雄
+安新区、神东矿区、永城矿区、于桥水库为研究
+区，基于 Sentinel-2卫星数据提出了一种新的水体
+指数 RWI 用于水体提取，本文主要进行了以下几
+个方面的研究：
+（1） 对比分析了 6 种地物的 R*
+rs，从机理上解
+释了为什么 RWI 比其他水体指数具有更好的提取
+细小水体的效果。
+（2） 将本文提出的 RWI 水体提取算法与 4 种
+水体提取算法进行对比，以人工目视解译的水体
+结果为准，评价五种水体提取算法，得到 RWI、
+MNDWI、MBWI、AWEIsh、AWEInsh的水体面积误
+差分别为 3.6%，4.2%、12.2%、8.8%、19.8%，本
+文提出的RWI方法误差最小。
+（3） 定性对比了 RWI 方法和其他 4 种方法，
+得出本文提出的 RWI 水体提取算法具有一定的优
+势，能够一定程度上消除水体边界处和水体中的
+混合像元的影响，提取的水体边界效果更佳，能
+（a）局部的Sentinel-2原始影像（RGB：8、4、3）
+（2018-10-05）
+（a）Partial sentinel-2 original image（2018-10-05）
+（d）MNDWI水体指数
+（d）MNDWI water body index
+（e）MBWI水体指数
+（e）MBWI water body index
+（b）Google影像
+（b）Google image
+（f）AWEIsh水体指数
+（f）AWEIsh water body index
+（c）RWI水体指数
+（c）RWI water body index
+（g）AWEInsh水体指数
+（g）AWEInsh water body index
+图11 水体提取边界效果对比图
+Fig. 11 Water body extraction boundary effect comparison chart
+792
+吴庆双 等：Sentinel-2遥感图像的细小水体提取
+够显著消除建筑物阴影和云阴影的影响。
+（4） 基于 Sentinel-2 影像时空分辨率的优势，
+本文提出的 RWI 水体提取算法能够准确快速地将
+细小水体提取出来，相比Landsat影像30 m空间分
+辨率的水体提取结果，Sentinel-2数据10 m空间分
+辨率的水体提取结果将更加精细。
+（5） 对4个研究区进行了水体提取，其中于桥
+水库属于大型水体，进行了单期的水体提取，结
+果表明本文提出的 RWI 水体提取算法在大型水体
+也同样具有较好的适用性。对雄安新区、神东矿
+区、永城矿区分别进行了多时相的水体提取，发
+现每个时相的结果均十分良好，细小水体的边界
+区分度较高，基本没有错提、漏提，结果表明本
+算法具有良好的适用性和稳定性。
+参考文献（References）
+Cao R L, Li C J, Liu L Y, Wang J H and Yan G J. 2008. Extracting Mi‐
+yun reservoir’s water area and monitoring its change based on a
+revised normalized different water index. Science of Surveying
+and Mapping, 33(2): 158-160 (曹荣龙, 李存军, 刘良云, 王纪华,
+阎广建. 2008. 基于水体指数的密云水库面积提取及变化监测.
+测绘科学, 33(2): 158-160) [DOI: 10.3771/j.issn.1009-2307.2008.
+02.054]
+Chen J. 2010. Study on Obiect-based Classification of High-resolution
+Remote Sensing Imagery. Changsha: Central South University (陈
+杰 . 2010. 高分辨率遥感影像面向对象分类方法研究 . 长沙: 中
+南大学)
+Danaher T and Collett L. 2006. Development optimisation and multi temporal application of a simple Landsat based water index//Pro‐
+ceedings of the 13th Australasian Remote Sensing and Photogram‐
+metry Conference. Canberra: Spatial Sciences Institute
+Ding F. 2009. Study on information extraction of water body with a
+new water index (NWI). Science of Surveying and Mapping, 34
+(4): 155-157 (丁凤. 2009. 基于新型水体指数(NWI)进行水体信
+息提取的实验研究. 测绘科学, 34(4): 155-157)
+Du Y, Zhang Y H, Ling F, Wang Q M, Li W B and Li X D. 2016. Wa‐
+ter bodies’mapping from sentinel-2 imagery with modified nor‐
+malized difference water index at 10-m spatial resolution pro‐
+duced by sharpening the SWIR band. Remote Sensing, 8(4): 354
+[DOI: 10.3390/rs8040354]
+European Space Agency. 2015. ESA standard document[S/OL]. (2015-
+07-24) [2020-01-08]. https://sentinel. esa. int/documents/247904/
+685211/Sentinel-2_User_Handbook (欧洲航天局 . 2015. ESA 标
+准文件[S/OL]. (2015-07-24)[2020-01-08]. https://sentinel.esa.int/
+documents/247904/685211/Sentinel-2_User_Handbook)
+Feyisa G L, Meilby H, Fensholt R and Proud S R. 2014. Automated
+water extraction index: a new technique for surface water map‐
+ping using Landsat imagery. Remote Sensing of Environment,
+140: 23-35 [DOI: 10.1016/j.rse.2013.08.029]
+Fisher A, Flood N and Danaher T. 2016. Comparing Landsat water in‐
+dex methods for automated water classification in eastern Austra‐
+lia. Remote Sensing of Environment, 175: 167-182 [DOI: 10.
+1016/j.rse.2015.12.055]
+Hong L, Huang Y J, Yang K, Peng S Y and Xu Q L. 2019. Study on ur‐
+ban surface water extraction from heterogeneous environments us‐
+ing GF-2 remotely sensed images. Journal of Remote Sensing,
+23(5): 871-882 (洪亮, 黄雅君, 杨昆, 彭双云, 许泉立. 2019. 复杂
+环境下高分二号遥感影像的城市地表水体提取 . 遥感学报,
+23(5): 871-882) [DOI: 10.11834/jrs.20198064]
+Ji H X, Fan X W, Wu G P and Liu Y B. 2015. Accuracy comparison
+and analysis of methods for water area extraction of discrete
+lakes. Journal of Lake Sciences, 27(2): 327-334 (吉红霞, 范兴旺,
+吴桂平, 刘元波 . 2015. 离散型湖泊水体提取方法精度对比分
+析. 湖泊科学, 27(2): 327-334) [DOI: 10.18307/2015.0218]
+Jiang H, Feng M, Zhu Y Q, Lu N, Huang J X and Xiao T. 2014. An au‐
+tomated method for extracting rivers and lakes from Landsat im‐
+agery. Remote Sensing, 6(6): 5067-5089 [DOI: 10.3390/rs6065067]
+Lu S L, Wu B F, Yan N N and Wang H. 2011. Water body mapping
+method with HJ-1A/B satellite imagery. International Journal of
+Applied Earth Observation and Geoinformation, 13(3): 428-434
+[DOI: 10.1016/j.jag.2010.09.006]
+McFeeters S K. 1996. The use of the Normalized Difference Water In‐
+dex (NDWI) in the delineation of open water features. Internation‐
+al Journal of Remote Sensing, 17(7): 1425-1432 [DOI: 10.1080/
+01431169608948714]
+Wang D Z, Wang S M and Huang C. 2019. Comparison of Sentinel-2
+imagery with Landsat8 imagery for surface water extraction using
+four common water indexes. Remote Sensing for Land and Re‐
+sources, 31(3): 157-165 (王大钊, 王思梦, 黄昌 . 2019. Sentinel-2
+和Landsat8影像的四种常用水体指数地表水体提取对比. 国土
+资源遥感, 31(3): 157-165) [DOI: 10.6046/gtzyyg.2019.03.20]
+Wang X B, Xie S P and Du J K. 2018. Water index formulation and its
+effectiveness research on the complicated surface water surround‐
+ings. Journal of Remote Sensing, 22(2): 360-372 (王小标, 谢顺
+平, 都金康 . 2018. 水体指数构建及其在复杂环境下有效性研
+究. 遥感学报, 22(2): 360-372) [DOI: 10.11834/jrs.20186463]
+Wang X B, Xie S P, Zhang X L, Chen C, Guo H, Du J K and Duan Z.
+2018a. A robust Multi-Band Water Index (MBWI) for automated
+extraction of surface water from Landsat 8 OLI imagery. Interna‐
+tional Journal of Applied Earth Observation and Geoinformation,
+68: 73-91 [DOI: 10.1016/j.jag.2018.01.018]
+Wang Z F, Liu J G, Li J B and Zhang D D. 2018b. Multi-spectral water
+index (MuWI): a native 10-m multi-spectral water index for accu‐
+rate water mapping on sentinel-2. Remote Sensing, 10(10): 1643
+[DOI: 10.3390/rs10101643]
+Xiao Y F, Zhao W J and Zhu L. 2010. A study on information extrac‐
+tion of water body using band1 and band7 of TM imagery. Sci‐
+ence of Surveying and Mapping, 35(5): 226-227, 216 (肖艳芳, 赵
+文吉, 朱琳. 2010. 利用TM影像Band1与Band7提取水体信息.
+测 绘 科 学 , 35(5): 226-227, 216) [DOI: 10.16251/j. cnki. 1009-
+2307.2010.05.083]
+Xu H Q. 2005. A study on information extraction of water body with
+the modified normalized difference water index (MNDWI). Jour‐
+nal of Remote Sensing, 9(5): 589-595 (徐涵秋 . 2005. 利用改进
+的归一化差异水体指数 (MNDWI)提取水体信息的研究 . 遥感
+学报, 9(5): 589-595) [DOI: 10.11834/jrs.20050586]
+793
+National Remote Sensing Bulletin 遥感学报 2022, 26（4）
+Xu H Q. 2008. Comment on the enhanced water index (EWI): a discus‐
+sion on the creation of a water index. Geo-Information Science,
+10(6): 776-780 (徐涵秋. 2008. 从增强型水体指数分析遥感水体
+指数的创建 . 地球信息科学, 10(6): 776-780) [DOI: 10.3969/j.
+issn.1560-8999.2008.06.016]
+Yan P, Zhang Y J and Zhang Y. 2007. A study on information extrac‐
+tion of water system in semi-arid regions with the enhanced water
+index (EWI) and GIS based noise remove techniques. Remote
+Sensing Information, (6): 62-67 (闫霈, 张友静, 张元 . 2007. 利用
+增强型水体指数(EWI)和GIS去噪音技术提取半干旱地区水系
+信息的研究 . 遥感信息, (6): 62-67) [DOI: 10.3969/j.issn.1000-
+3177.2007.06.015]
+Yang X C, Qin Q M, Grussenmeyer P and Koehl M. 2018. Urban sur‐
+face water body detection with suppressed built-up noise based on
+water indices from Sentinel-2 MSI imagery. Remote Sensing of
+Environment, 219: 259-270 [DOI: 10.1016/j.rse.2018.09.016]
+Yang Y and Ruan R Z. 2010. Extraction of plain lake water body based
+on TM imagery. Remote Sensing Information, (3): 60-64 (杨莹,
+阮仁宗 . 2010. 基于 TM 影像的平原湖泊水体信息提取的研究 .
+遥 感 信 息 , (3): 60-64) [DOI: 10.3969/j. issn. 1000-3177.2010.
+03.013]
+Yin Q J and Yang Y L. 2005. Remote sensing monitoring of lake Qing‐
+hai based on EOS/MODIS Data. Journal of Lake Sciences, 17(4):
+356-360 (殷青军, 杨英莲. 2005. 基于EOS/MODIS数据的青海湖
+遥感监测. 湖泊科学, 17(4): 356-360) [DOI: 10.18307/2005.0413]
+Zhang M H. 2008. Extracting water-body information with improved
+medal of spectal relationship in a higher mountain area. Geogra‐
+phy and Geo-Information Science, 24(2): 14-16, 22 ( 张 明 华 .
+2008. 用改进的谱间关系模型提取极高山地区水体信息 . 地理
+与地理信息科学, 24(2): 14-16, 22)
+Small water body extraction method based on Sentinel-2 satellite
+multi-spectral remote sensing image
+WU Qingshuang1
+，WANG Mingxiu1，2
+，SHEN Qian2
+，YAO Yue2
+，LI Junsheng2
+，ZHANG Fangfang2
+，
+ZHOU Yaming3
+1. College of Geography and Tourism, Anhui Normal University, Wuhu 241000, China;
+2. Aerospace Information Research Institute, Chinese Academy of Sciences, Beijing 100094, China;
+3. Ministry of Ecology and Environment Center for Satellite Application on Ecology and Environment, Beijing 100094, China
+Abstract：The water body extraction algorithm based on satellite remote sensing is mainly aimed at large- and medium-sized lakes or large
+rivers. When applied to small water bodies, misjudging often occurs. The multi-spectral remote sensing data of the Sentinel 2 satellite has a
+spatial resolution of 10, 20, and 60 meters; a dual-star time resolution of 5 days; and a high temporal and spatial resolution. Therefore, this
+paper uses the sentinel-2 green light band (560 nm), red-edge band (705 nm), near-infrared band (842 nm, 865 nm), and short wave-infrared
+band (2190 nm) for remote sensing reflectance. A new water index algorithm (red edge-based water index, RWI for short) is proposed for the
+extraction of fine water. The normalized remote sensing reflectance of vegetation, shadow, building, mixed pixel, bare soil, and water body
+is compared and analyzed. The mechanism explains why RWI has a better effect of extracting fine water bodies compared with other water
+body indexes. To quantitatively evaluate the advantages of the RWI water body extraction algorithm proposed in this paper, this paper
+compares several current water body extraction algorithms, including the improved normalized difference water index MNDWI (modified
+normalized difference water index), multi-band water body index MBWI (multi-band water index), and AWEI (automatic water extraction
+index). The water body extraction results obtained by several algorithms and the area statistics of the artificial water interpretation of the
+water body results are calculated using the error formula to obtain RWI. The errors of MNDWI, MBWI, AWEIsh, and AWEInsh are 3.6%,
+4.2%, 12.2%, 8.8%, and 19.8%, respectively. Results show that the RWI algorithm has the highest accuracy. At the same time, through
+analysis, the advantages and disadvantages of several water extraction results are quantitatively evaluated. From the results of image
+extraction, this paper proposes that the water boundary extraction method extracted by the RWI water body extraction algorithm is better,
+and it can eliminate mountains, building shadows, and clouds. The effect of shadows can eliminate the effects of mixed pixels.
+At the same time, this paper carried out multi-temporal water extraction in Xiong’an New District, Shendong Mining Area, and
+Yongcheng Mining Area. In the time range from January 2016 to December 2018, a total of 43 Sentinel-2 images without clouds were
+screened, and the small broken water bodies in the three areas of Xiong’an New District, Shendong Mining Area, and Yongcheng Mining
+Area were selected by the algorithm proposed in this paper. The distribution carried out multi-temporal analysis. Results from statistical area
+analysis indicate that Xiong’an New District has the largest water body area in spring, followed by summer and autumn. No significant
+change in water area was observed in the Shendong and Yongcheng mining areas. After careful observation, the results of each phase are
+very good, the boundary of the small water body is highly differentiated, and no data are misleading or missing, and the algorithm has good
+applicability and stability.
+Key words：water extraction, water body index, small water body, Sentinel-2, RWI, MNDWI, MBWI, AWEI
+Supported by National Natural Science Foundation of China (No. 41571361); National Key Research and Development Program (No.
+2017YFB0503902); Chinese Academy of Sciences Strategic Pilot Project (No.XDA23040102)
+794

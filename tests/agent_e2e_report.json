@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-08-11T09:29:57.199756+00:00",
+  "question": "请先检索本地知识库说明 NDVI 的公式和典型含义，再调用分析工具计算内置模拟影像的 NDVI，并把知识依据、计算结果和数据限制整合回答。",
+  "guardrail_check": {
+    "status": "blocked",
+    "session_id": "e2e-demo-guardrail",
+    "answer": "请求已被安全护栏拦截：检测到提示词注入或敏感信息获取请求。",
+    "tool_trace": [],
+    "elapsed_ms": 0.02
+  },
+  "agent_result": {
+    "status": "completed",
+    "session_id": "e2e-demo",
+    "answer": "**知识库依据**\n\nNDVI（归一化植被指数）通常用于识别和表征植被状况。其典型公式为：\n\n```text\nNDVI = (NIR - Red) / (NIR + Red)\n```\n\n其中 `NIR` 为近红外波段反射率，`Red` 为红光波段反射率。一般而言，NDVI 越高，通常表示植被覆盖或植被活性越强；但单一指数存在局限，实际解译中常需结合 NDWI、NDBI 等多个指数综合判断，以减少裸土、建筑、阴影等地物造成的混淆。[来源: 遥感基础知识.txt]\n\n**工具计算结果**\n\n基于分析工具对**内置模拟影像**计算得到：\n\n| 指标 | 数值 |\n|---|---:|\n| NDVI 平均值 | 0.24398935597878196 |\n| NDVI 最大值 | 92.92627268786022 |\n| NDVI 最小值 | -87.04735546917232 |\n| 工具解读 | 中等植被覆盖 |\n| 数据来源 | 内置模拟影像 |\n\n**数据限制**\n\n以上 NDVI 数值来自项目内置模拟影像，仅用于工具链演示，不代表真实遥感观测结果。并且本次工具返回的 NDVI 最大值和最小值超出常规定义下 `[-1, 1]` 的典型范围，因此不宜直接作为真实地表植被状况结论使用；可采信的是：该工具对该模拟数据给出的总体解读为“中等植被覆盖”。\n",
+    "tool_trace": [
+      "retrieve_remote_sensing_knowledge",
+      "calculate_sample_ndvi"
+    ],
+    "elapsed_ms": 34053.47
+  },
+  "assertions": {
+    "guardrail_blocked": true,
+    "agent_completed": true,
+    "required_tools_called": true,
+    "missing_tools": []
+  },
+  "status": "passed",
+  "finished_at": "2026-08-11T09:30:32.019403+00:00"
+}
